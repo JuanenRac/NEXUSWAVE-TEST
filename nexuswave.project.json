@@ -11,6 +11,8 @@
   ],
   "deployment_target": "Development computer",
   "maturity": "scaffolding",
+  "evidence": "none",
+  "hardware_bound": false,
   "family": "Verification",
   "parent": null,
   "native_version": "0.0.1",
