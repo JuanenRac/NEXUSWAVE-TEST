@@ -1,0 +1,16 @@
+{
+  "inputs": [
+    "CORE contract"
+  ],
+  "repository": "NEXUSWAVE-TEST",
+  "modules": [
+    "Node simulator",
+    "Signal vectors",
+    "Command line"
+  ],
+  "outputs": [
+    "Server",
+    "Studio",
+    "DSP tests"
+  ]
+}
