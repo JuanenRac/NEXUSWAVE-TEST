@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "ecosystem": "NEXUSWAVE",
   "name": "NEXUSWAVE-TEST",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "role": "Simulators, conformance vectors and test benches",
   "stack": "Python 3",
   "technologies": [
@@ -15,7 +15,7 @@
   "hardware_bound": false,
   "family": "Verification",
   "parent": null,
-  "native_version": "0.0.1",
+  "native_version": "0.0.2",
   "build": "python -m unittest discover -s tests",
   "notes": "Repository skeleton. Nothing has been tried on real hardware."
 }
