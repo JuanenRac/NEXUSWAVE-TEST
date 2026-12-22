@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+- Simulated chain AUDIO-DSP -> MPX -> RDS (`nexuswave_test.chain`) with a fixed latency per stage and faults that can be injected: random or explicit RTP packet loss, network jitter, receiver clock drift and an active peak limiter. Simulation only: nothing here has been measured on hardware.
+- Seven deterministic scenarios with a fixed seed (clean, packet-loss, burst-loss, clock-drift, limiter, jitter, everything); the same seed always gives the same report.
+- `--scenario NAME` and `--list-scenarios` in the command line print the JSON report of a scenario.
+- 21 new tests: counts and latency of a clean chain, determinism per seed, exact burst loss, total loss, zero packets, linear and negative clock drift, limiter holding the peak or not acting, jitter and reordering, all faults at once, command line.
 - The project manifest states its level of evidence (`evidence`: `none`, nothing has been shown to work on a bench or in use) and whether the repository depends on hardware (`hardware_bound`: `false`).
 
 ### Changed
