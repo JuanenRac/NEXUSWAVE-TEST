@@ -39,6 +39,14 @@ NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, u
 
 Werkzeuge, die Nachweise liefern, bevor es Hardware gibt: ein Knotensimulator, der Vertragsnachrichten erzeugt, Testsignale und der Plan der Prüfstände. Heute gibt es einen Knotensimulator und eine simulierte Kette mit deterministischen Szenarien und eingespeisten Fehlern (Paketverlust, Jitter, Taktabweichung, Begrenzer). Es ist eine Simulation: Signalvektoren und Prüfstand gibt es noch nicht.
 
+## Bildschirmfotos
+
+<p align="center">
+  <img src="docs/screenshots/test-simulator.png" alt="Echte Ausgabe des Simulators: jede ausgegebene Meldung ist simuliert." width="100%">
+</p>
+
+<p align="center"><em>Echte Ausgabe des Simulators: jede ausgegebene Meldung ist simuliert.</em></p>
+
 ## Projektstatus
 
 🟢 Fertig und geprüft · 🟡 Funktioniert mit bekannten Grenzen · 🟠 Teilweise oder ungeprüft · 🔴 Nicht vorhanden

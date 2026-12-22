@@ -39,6 +39,14 @@ NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils 
 
 Des outils qui apportent des preuves avant qu'il y ait du matériel : un simulateur de nœud qui écrit des messages du contrat, des signaux de test et le plan des bancs. Aujourd'hui il y a un simulateur de nœud et une chaîne simulée avec des scénarios déterministes et des pannes injectées (paquets perdus, gigue, dérive d'horloge, limiteur). C'est une simulation : il n'y a encore ni vecteurs de signal ni banc.
 
+## Captures d'écran
+
+<p align="center">
+  <img src="docs/screenshots/test-simulator.png" alt="Sortie réelle du simulateur : tous les messages qu'il écrit sont simulés." width="100%">
+</p>
+
+<p align="center"><em>Sortie réelle du simulateur : tous les messages qu'il écrit sont simulés.</em></p>
+
 ## État du projet
 
 🟢 Fait et vérifié · 🟡 Fonctionne avec des limites connues · 🟠 Partiel ou non vérifié · 🔴 Pas fait

@@ -39,6 +39,14 @@ NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per gene
 
 Strumenti che producono prove prima che esista l'hardware: un simulatore di nodo che scrive messaggi del contratto, segnali di prova e il piano dei banchi. Oggi ci sono un simulatore di nodo e una catena simulata con scenari deterministici e guasti iniettati (pacchetti persi, jitter, deriva del clock, limitatore). È una simulazione: non ci sono ancora vettori di segnale né banco.
 
+## Schermate
+
+<p align="center">
+  <img src="docs/screenshots/test-simulator.png" alt="Output reale del simulatore: ogni messaggio scritto è simulato." width="100%">
+</p>
+
+<p align="center"><em>Output reale del simulatore: ogni messaggio scritto è simulato.</em></p>
+
 ## Stato del progetto
 
 🟢 Fatto e verificato · 🟡 Funziona con limiti noti · 🟠 Parziale o non verificato · 🔴 Non fatto

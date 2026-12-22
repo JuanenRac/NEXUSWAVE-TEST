@@ -39,6 +39,14 @@ NEXUSWAVE es una plataforma modular de nodos, subsistemas y herramientas para ge
 
 Herramientas que aportan evidencia antes de que haya hardware: un simulador de nodo que escribe mensajes del contrato, señales de prueba y el plan de los bancos. Hoy tiene un simulador de nodo y una cadena simulada con escenarios deterministas y fallos inyectados (paquetes perdidos, fluctuación, deriva de reloj, limitador). Es una simulación: todavía no hay vectores de señal ni banco.
 
+## Capturas de pantalla
+
+<p align="center">
+  <img src="docs/screenshots/test-simulator.png" alt="Salida real del simulador: todos los mensajes que escribe son simulados." width="100%">
+</p>
+
+<p align="center"><em>Salida real del simulador: todos los mensajes que escribe son simulados.</em></p>
+
 ## Estado del proyecto
 
 🟢 Hecho y verificado · 🟡 Funciona, con límites conocidos · 🟠 Hecho en parte o sin verificar · 🔴 Sin hacer

@@ -39,6 +39,14 @@ NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, proc
 
 Tools that produce evidence before there is hardware: a node simulator that writes messages of the contract, test signals and the plan of the benches. Today it has a node simulator and a simulated chain with deterministic scenarios and injected faults (lost packets, jitter, clock drift, limiter). It is a simulation: there are no signal vectors and no bench yet.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/test-simulator.png" alt="Real output of the simulator: every message it prints is simulated." width="100%">
+</p>
+
+<p align="center"><em>Real output of the simulator: every message it prints is simulated.</em></p>
+
 ## Project status
 
 🟢 Done and verified · 🟡 Works, with known limits · 🟠 Partly done or not verified yet · 🔴 Not done
