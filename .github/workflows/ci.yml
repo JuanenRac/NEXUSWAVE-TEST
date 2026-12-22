@@ -54,3 +54,43 @@ jobs:
 
       - name: Run this project's build and tests
         run: python tools/nexuswave_project_tool.py build-test .
+
+  server:
+    name: Against the current NEXUSWAVE-SERVER
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out NEXUSWAVE-SERVER
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/NEXUSWAVE-SERVER
+          ref: main
+          path: nexuswave-server
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Build the server
+        working-directory: nexuswave-server
+        run: |
+          npm ci
+          npm run build
+
+      - name: Test against it
+        env:
+          NEXUSWAVE_SERVER_DIR: ${{ github.workspace }}/nexuswave-server
+        run: |
+          python -m unittest discover -s tests -p "test_server*.py" -v
