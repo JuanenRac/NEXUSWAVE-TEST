@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Où en est le projet :** la version 0.0.1 est une ébauche. Il existe une structure minimale avec ses tests ; les fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
+**Où en est le projet :** version 0.0.1. Au-delà de l'ébauche, il y a de premières pièces qui fonctionnent, essayées seulement avec des tests automatiques sur PC ; les autres fonctions décrites ci-dessous sont prévues. Rien n'a été essayé sur du matériel réel.
 
 ## Vue d'ensemble
 
 NEXUSWAVE est une plateforme modulaire de nœuds, de sous-systèmes et d'outils pour générer, traiter, distribuer, surveiller et contrôler la radiodiffusion FM analogique. Elle travaille en MPX bande de base ; elle ne génère ni n'amplifie de RF.
 
-Des outils qui apportent des preuves avant qu'il y ait du matériel : un simulateur de nœud qui écrit des messages du contrat, des signaux de test et le plan des bancs.
+Des outils qui apportent des preuves avant qu'il y ait du matériel : un simulateur de nœud qui écrit des messages du contrat, des signaux de test et le plan des bancs. Aujourd'hui il y a un simulateur de nœud et une chaîne simulée avec des scénarios déterministes et des pannes injectées (paquets perdus, gigue, dérive d'horloge, limiteur). C'est une simulation : il n'y a encore ni vecteurs de signal ni banc.
 
 ## État du projet
 
@@ -45,8 +45,8 @@ Des outils qui apportent des preuves avant qu'il y ait du matériel : un simulat
 
 | Domaine | État | Signification |
 |---|---|---|
-| Logiciel | 🟠 | Ébauche minimale ; les fonctions prévues ne sont pas écrites. |
-| Tests | 🟠 | Les tests ne couvrent que l'ébauche. |
+| Logiciel | 🟠 | Écrit en partie : les premières pièces existent ; les autres fonctions prévues ne sont pas écrites. |
+| Tests | 🟠 | Tests automatiques sur PC avec des données inventées ; aucun matériel réel. |
 | Matériel | 🔴 | Rien n'a tourné sur du matériel réel. |
 | Documentation | 🟠 | Huit README et premières notes ; elle grandira avec le code. |
 
