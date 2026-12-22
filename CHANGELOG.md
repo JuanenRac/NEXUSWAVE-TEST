@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Fixed: a scenario with a negative number of packets gave an infinite minimum latency and a negative zero loss ratio; it is now rejected with a clear `ValueError`.
 - Tests of the limits and the contract of the simulator: heartbeat fields, test tone boundaries, report invariants, fault limits (loss, jitter, drift, limiter), independence of the random draws and the command line options.
 - Simulated chain AUDIO-DSP -> MPX -> RDS (`nexuswave_test.chain`) with a fixed latency per stage and faults that can be injected: random or explicit RTP packet loss, network jitter, receiver clock drift and an active peak limiter. Simulation only: nothing here has been measured on hardware.
 - Seven deterministic scenarios with a fixed seed (clean, packet-loss, burst-loss, clock-drift, limiter, jitter, everything); the same seed always gives the same report.
