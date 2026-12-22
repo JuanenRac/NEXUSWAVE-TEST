@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.2] - First release
+
 - Manual build workflow (`.github/workflows/package-build.yml`): the Python wheel and nexuswave-test-<version>.tgz (vectors, LICENSE), with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.
 
 - README (eight languages) and `docs/USAGE.md`: state the simulated chain scenarios and their command line options.
