@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- Black-box acceptance of the roles, accounts, audit log and update switches of NEXUSWAVE-SERVER (`tests/test_server_acceptance.py`, `docs/ACCEPTANCE.md`), run in CI against the current `main` of the server.
 - Screenshots in the eight READMEs, taken from the running software (`docs/screenshots/`); the captions say where the data comes from. The `Screenshots` workflow of NEXUSWAVE-DOCS takes them again.
 
 ## [0.0.2] - First release
