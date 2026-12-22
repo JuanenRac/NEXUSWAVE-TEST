@@ -66,7 +66,12 @@ def _limit(samples: list[float], threshold: float) -> tuple[list[float], bool]:
 
 
 def run_chain(scenario: Scenario) -> dict[str, Any]:
-    """Run the chain for the scenario and return a report of what each stage saw."""
+    """Run the chain for the scenario and return a report of what each stage saw.
+
+    Raises ValueError when the number of packets is negative.
+    """
+    if scenario.packets < 0:
+        raise ValueError(f"packets must not be negative, got {scenario.packets}")
     rng = random.Random(scenario.seed)
     faults = scenario.faults
     source = tone(scenario.tone_hz, SAMPLE_RATE_HZ, SAMPLES_PER_PACKET * scenario.packets, faults.input_amplitude)
