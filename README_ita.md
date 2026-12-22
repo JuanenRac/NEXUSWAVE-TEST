@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**A che punto è:** la versione 0.0.1 è uno scheletro. Esiste una struttura minima con i suoi test; le funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
+**A che punto è:** versione 0.0.1. Oltre allo scheletro ci sono i primi pezzi funzionanti, provati solo con test automatici su PC; le altre funzioni descritte sotto sono previste. Nulla è stato provato su hardware reale.
 
 ## Panoramica
 
 NEXUSWAVE è una piattaforma modulare di nodi, sottosistemi e strumenti per generare, elaborare, distribuire, sorvegliare e controllare la radiodiffusione FM analogica. Lavora con MPX in banda base; non genera né amplifica RF.
 
-Strumenti che producono prove prima che esista l'hardware: un simulatore di nodo che scrive messaggi del contratto, segnali di prova e il piano dei banchi.
+Strumenti che producono prove prima che esista l'hardware: un simulatore di nodo che scrive messaggi del contratto, segnali di prova e il piano dei banchi. Oggi ci sono un simulatore di nodo e una catena simulata con scenari deterministici e guasti iniettati (pacchetti persi, jitter, deriva del clock, limitatore). È una simulazione: non ci sono ancora vettori di segnale né banco.
 
 ## Stato del progetto
 
@@ -45,8 +45,8 @@ Strumenti che producono prove prima che esista l'hardware: un simulatore di nodo
 
 | Area | Stato | Cosa significa |
 |---|---|---|
-| Software | 🟠 | Scheletro minimo; le funzioni previste non sono scritte. |
-| Test | 🟠 | I test coprono solo lo scheletro. |
+| Software | 🟠 | Scritto in parte: esistono i primi pezzi; le altre funzioni previste non sono scritte. |
+| Test | 🟠 | Test automatici su PC con dati inventati; nessun apparecchio reale. |
 | Hardware | 🔴 | Nulla è stato eseguito su hardware reale. |
 | Documentazione | 🟠 | Otto README e prime note; crescerà con il codice. |
 

@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Stand:** Version 0.0.1 ist ein Grundgerüst. Vorhanden ist eine minimale Struktur mit ihren Tests; die unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
+**Stand:** Version 0.0.1. Über das Grundgerüst hinaus gibt es erste funktionierende Teile, nur mit automatischen Tests am PC erprobt; die übrigen unten beschriebenen Funktionen sind geplant. Nichts wurde auf echter Hardware erprobt.
 
 ## Überblick
 
 NEXUSWAVE ist eine modulare Plattform aus Knoten, Teilsystemen und Werkzeugen, um analogen UKW-Rundfunk zu erzeugen, zu verarbeiten, zu verteilen, zu überwachen und zu steuern. Sie arbeitet mit MPX im Basisband; sie erzeugt und verstärkt kein HF-Signal.
 
-Werkzeuge, die Nachweise liefern, bevor es Hardware gibt: ein Knotensimulator, der Vertragsnachrichten erzeugt, Testsignale und der Plan der Prüfstände.
+Werkzeuge, die Nachweise liefern, bevor es Hardware gibt: ein Knotensimulator, der Vertragsnachrichten erzeugt, Testsignale und der Plan der Prüfstände. Heute gibt es einen Knotensimulator und eine simulierte Kette mit deterministischen Szenarien und eingespeisten Fehlern (Paketverlust, Jitter, Taktabweichung, Begrenzer). Es ist eine Simulation: Signalvektoren und Prüfstand gibt es noch nicht.
 
 ## Projektstatus
 
@@ -45,8 +45,8 @@ Werkzeuge, die Nachweise liefern, bevor es Hardware gibt: ein Knotensimulator, d
 
 | Bereich | Stand | Bedeutung |
 |---|---|---|
-| Software | 🟠 | Minimales Grundgerüst; die geplanten Funktionen fehlen. |
-| Tests | 🟠 | Die Tests decken nur das Grundgerüst ab. |
+| Software | 🟠 | Teilweise geschrieben: die ersten Teile sind da; die übrigen geplanten Funktionen fehlen. |
+| Tests | 🟠 | Automatische Tests am PC mit erfundenen Daten; keine echten Geräte. |
 | Hardware | 🔴 | Nichts lief auf echter Hardware. |
 | Dokumentation | 🟠 | Acht README und erste Notizen; wächst mit dem Code. |
 

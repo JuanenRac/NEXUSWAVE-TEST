@@ -31,13 +31,13 @@ GPL-3.0-or-later - see LICENSE
 
 ---
 
-**Where it stands:** version 0.0.1 is a skeleton. What exists is a minimal structure with its tests; the features described below are planned. Nothing has been tried on real hardware.
+**Where it stands:** version 0.0.1. Beyond the skeleton there are first working pieces, tried only with automated tests on a PC; the rest of the features below are planned. Nothing has been tried on real hardware.
 
 ## Overview
 
 NEXUSWAVE is a modular platform of nodes, subsystems and tools to generate, process, distribute, monitor and control analog FM broadcast. It works with MPX baseband; it does not generate or amplify RF.
 
-Tools that produce evidence before there is hardware: a node simulator that writes messages of the contract, test signals and the plan of the benches.
+Tools that produce evidence before there is hardware: a node simulator that writes messages of the contract, test signals and the plan of the benches. Today it has a node simulator and a simulated chain with deterministic scenarios and injected faults (lost packets, jitter, clock drift, limiter). It is a simulation: there are no signal vectors and no bench yet.
 
 ## Project status
 
@@ -45,8 +45,8 @@ Tools that produce evidence before there is hardware: a node simulator that writ
 
 | Area | State | What it means here |
 |---|---|---|
-| Software | 🟠 | A minimal skeleton; the planned features are not written. |
-| Tests | 🟠 | Tests cover only the skeleton. |
+| Software | 🟠 | Partly written: the first pieces exist; the rest of the planned features are not written. |
+| Tests | 🟠 | Automated tests on a PC with made-up data; no real equipment. |
 | Hardware | 🔴 | Nothing has run on real hardware. |
 | Documentation | 🟠 | Eight READMEs and first notes; it will grow with the code. |
 

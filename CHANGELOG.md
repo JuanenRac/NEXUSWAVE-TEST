@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README (eight languages) and `docs/USAGE.md`: state the simulated chain scenarios and their command line options.
 - Tests of the `python -m nexuswave_test` entry point and of the default output of the command line (one heartbeat of `sim-1`, `--count` and `--node-id`, zero prints nothing); coverage of the package goes from 98% to 100%.
 - Fixed: a scenario with a negative number of packets gave an infinite minimum latency and a negative zero loss ratio; it is now rejected with a clear `ValueError`.
 - Tests of the limits and the contract of the simulator: heartbeat fields, test tone boundaries, report invariants, fault limits (loss, jitter, drift, limiter), independence of the random draws and the command line options.
