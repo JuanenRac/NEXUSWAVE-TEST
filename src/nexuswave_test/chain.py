@@ -8,6 +8,7 @@ Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-
 
 from __future__ import annotations
 
+import math
 import random
 from dataclasses import dataclass, field
 from typing import Any
@@ -65,13 +66,29 @@ def _limit(samples: list[float], threshold: float) -> tuple[list[float], bool]:
     return [sample * gain for sample in samples], True
 
 
+def _check(scenario: Scenario) -> None:
+    """A fault that cannot happen would give a report that means nothing."""
+    faults, latencies = scenario.faults, scenario.latencies
+    positive = {"network_ms": latencies.network_ms, "audio_dsp_ms": latencies.audio_dsp_ms,
+                "mpx_ms": latencies.mpx_ms, "rds_ms": latencies.rds_ms, "jitter_ms": faults.jitter_ms,
+                "input_amplitude": faults.input_amplitude, "limiter_threshold": faults.limiter_threshold}
+    for name, value in positive.items():
+        if not math.isfinite(value) or value < 0:
+            raise ValueError(f"{name} must be a finite number that is not negative, got {value}")
+    if not 0.0 <= faults.loss_probability <= 1.0:
+        raise ValueError(f"loss_probability must be from 0 to 1, got {faults.loss_probability}")
+    if not math.isfinite(faults.clock_drift_ppm):
+        raise ValueError(f"clock_drift_ppm must be finite, got {faults.clock_drift_ppm}")
+
+
 def run_chain(scenario: Scenario) -> dict[str, Any]:
     """Run the chain for the scenario and return a report of what each stage saw.
 
-    Raises ValueError when the number of packets is negative.
+    Raises ValueError when the number of packets is negative or a fault or latency is impossible.
     """
     if scenario.packets < 0:
         raise ValueError(f"packets must not be negative, got {scenario.packets}")
+    _check(scenario)
     rng = random.Random(scenario.seed)
     faults = scenario.faults
     source = tone(scenario.tone_hz, SAMPLE_RATE_HZ, SAMPLES_PER_PACKET * scenario.packets, faults.input_amplitude)

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- New `python -m nexuswave_test.drive`: sends the heartbeats of simulated nodes to a running NEXUSWAVE-SERVER, so that the server and its clients can be tried without hardware. The ingest token comes from the environment and is only sent over HTTPS or to the same computer. Tested against a stand-in and, in CI, against the current server.
+- Fixed: the simulated chain accepted impossible faults and latencies (a loss probability over 1, negative or non-finite numbers) and reported values that meant nothing.
+- Documentation of architecture, installation, configuration, security and tests (`docs/`).
 - Black-box acceptance of the roles, accounts, audit log and update switches of NEXUSWAVE-SERVER (`tests/test_server_acceptance.py`, `docs/ACCEPTANCE.md`), run in CI against the current `main` of the server.
 - Screenshots in the eight READMEs, taken from the running software (`docs/screenshots/`); the captions say where the data comes from. The `Screenshots` workflow of NEXUSWAVE-DOCS takes them again.
 
