@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- New simulated station (`python -m nexuswave_test.station`, `docs/STATION.md`): audio processor, IP to MPX, RDS, monitor and transmitter control nodes that speak the MQTT contract, with seeded fault scenarios (node loss, silence, deviation, link drop, order refused and order not answered). It only prints unless given a broker of the same computer, and the simulated transmitter accepts no start without `--remote-control`. No RF exists.
+- End-to-end tests of the station with a broker and the current NEXUSWAVE-SERVER, NEXUSWAVE-MONITORING and NEXUSWAVE-CORE (`.github/workflows/station.yml`). Simulation only.
 - New `python -m nexuswave_test.drive`: sends the heartbeats of simulated nodes to a running NEXUSWAVE-SERVER, so that the server and its clients can be tried without hardware. The ingest token comes from the environment and is only sent over HTTPS or to the same computer. Tested against a stand-in and, in CI, against the current server.
 - Fixed: the simulated chain accepted impossible faults and latencies (a loss probability over 1, negative or non-finite numbers) and reported values that meant nothing.
 - Documentation of architecture, installation, configuration, security and tests (`docs/`).
