@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- End-to-end tests through the Python client of the SDK (`tests/test_station_flows.py`): sign-in and roles, second factor, alarms, event channel, main and backup chain, update packages and Studio behind the HTTPS front of the server; the station test also checks the RDS identity of the chain. `docs/E2E.md` lists what is and is not covered. Simulation only.
 - New simulated station (`python -m nexuswave_test.station`, `docs/STATION.md`): audio processor, IP to MPX, RDS, monitor and transmitter control nodes that speak the MQTT contract, with seeded fault scenarios (node loss, silence, deviation, link drop, order refused and order not answered). It only prints unless given a broker of the same computer, and the simulated transmitter accepts no start without `--remote-control`. No RF exists.
 - End-to-end tests of the station with a broker and the current NEXUSWAVE-SERVER, NEXUSWAVE-MONITORING and NEXUSWAVE-CORE (`.github/workflows/station.yml`). Simulation only.
 - New `python -m nexuswave_test.drive`: sends the heartbeats of simulated nodes to a running NEXUSWAVE-SERVER, so that the server and its clients can be tried without hardware. The ingest token comes from the environment and is only sent over HTTPS or to the same computer. Tested against a stand-in and, in CI, against the current server.
