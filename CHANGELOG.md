@@ -2,6 +2,7 @@
 
 ## [Unreleased]
 
+- README (eight languages): the quick facts give the number of automated tests. The list of repositories includes NEXUSWAVE-IOS.
 - Fixed: the test of the roles was stopped by the limit of failed attempts of the current server; it now switches that limit off for itself.
 - End-to-end tests through the Python client of the SDK (`tests/test_station_flows.py`): sign-in and roles, second factor, alarms, event channel, main and backup chain, update packages and Studio behind the HTTPS front of the server; the station test also checks the RDS identity of the chain. `docs/E2E.md` lists what is and is not covered. Simulation only.
 - New simulated station (`python -m nexuswave_test.station`, `docs/STATION.md`): audio processor, IP to MPX, RDS, monitor and transmitter control nodes that speak the MQTT contract, with seeded fault scenarios (node loss, silence, deviation, link drop, order refused and order not answered). It only prints unless given a broker of the same computer, and the simulated transmitter accepts no start without `--remote-control`. No RF exists.
