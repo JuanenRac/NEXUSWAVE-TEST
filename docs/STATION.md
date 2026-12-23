@@ -42,6 +42,4 @@ Alarms are raised by NEXUSWAVE-MONITORING from the telemetry of `sim-monitor`; t
 
 ## End-to-end tests
 
-`tests/test_station_e2e.py` starts a mosquitto broker and a built NEXUSWAVE-SERVER, runs the station and the monitoring service, and checks the node list, the chain, the alarms and the orders. The `station.yml` workflow runs it against the current `main` of NEXUSWAVE-SERVER, NEXUSWAVE-MONITORING and NEXUSWAVE-CORE. To run it by hand, set `NEXUSWAVE_SERVER_DIR`, `NEXUSWAVE_MONITORING_DIR` and optionally `NEXUSWAVE_CORE_DIR` (needs `jsonschema`); what is missing makes the tests skip.
-
-The alarm tests give the monitoring service the second of the scenario as its clock. Not covered: the 30 seconds after which the server marks a silent node as offline, and any behaviour of the real node programs, which this station imitates and does not run.
+[E2E.md](E2E.md) lists them and says how to run them.

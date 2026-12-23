@@ -53,7 +53,7 @@ class AcceptanceTest(unittest.TestCase):
         self.addCleanup(self.stop)
         self.start()
 
-    def start(self) -> None:
+    def start(self, **settings: str) -> None:
         server = Path(SERVER_DIR).resolve()
         if not (server / "dist" / "server.mjs").is_file():
             raise AssertionError("NEXUSWAVE_SERVER_DIR holds no built server (dist/server.mjs)")
@@ -61,7 +61,7 @@ class AcceptanceTest(unittest.TestCase):
             probe.bind(("127.0.0.1", 0))
             port = probe.getsockname()[1]
         env = {key: value for key, value in os.environ.items() if not key.startswith("NEXUSWAVE_") and key != "STATE_DIRECTORY"}
-        env.update(NEXUSWAVE_PORT=str(port), NEXUSWAVE_DATA_DIR=str(self.data), NEXUSWAVE_ADMIN_TOKEN=self.admin)
+        env.update(NEXUSWAVE_PORT=str(port), NEXUSWAVE_DATA_DIR=str(self.data), NEXUSWAVE_ADMIN_TOKEN=self.admin, **settings)
         self.process = subprocess.Popen([shutil.which("node") or "node", "dist/server.mjs"], cwd=server, env=env,
                                         stdout=subprocess.DEVNULL)
         self.url = f"http://127.0.0.1:{port}"
@@ -104,6 +104,9 @@ class AcceptanceTest(unittest.TestCase):
         return self.call("POST", "/api/v1/login", {"name": name, "password": password}, token=None)
 
     def test_each_role_reaches_only_its_routes(self) -> None:
+        # One address asks every route without a token: the limit of failed attempts has a test of its own.
+        self.stop()
+        self.start(NEXUSWAVE_AUTH_MAX_FAILURES="0")
         self.user("admin")
         for method, path, body, _ in ADMIN_ROUTES:
             self.assertEqual(self.call(method, path, body, token=None)[0], 401, path)

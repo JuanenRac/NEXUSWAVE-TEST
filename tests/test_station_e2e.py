@@ -173,6 +173,7 @@ class StationTest(unittest.TestCase):
 
         until("every node and its last message", listed)
         until("both chain statuses", lambda: set(self.chain()) == {st.AUDIO, st.IP_MPX})
+        self.assertEqual({(node["rds"]["pi"], node["rds"]["ps"]) for node in self.chain().values()}, {(st.PI, st.PS)})
         self.check_schemas(published)
         seen = self.monitored(self.station("clean", 2))
         self.assertEqual(set().union(*seen.values()), set())

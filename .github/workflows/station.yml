@@ -1,4 +1,4 @@
-# NEXUSWAVE-TEST - the simulated station end to end, against the current main of the other repositories.
+# NEXUSWAVE-TEST - the simulated station and installation end to end, against the current main of the other repositories.
 # Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 name: NEXUSWAVE station end to end
 
@@ -49,6 +49,22 @@ jobs:
           path: nexuswave-core
           persist-credentials: false
 
+      - name: Check out NEXUSWAVE-SDK
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/NEXUSWAVE-SDK
+          ref: main
+          path: nexuswave-sdk
+          persist-credentials: false
+
+      - name: Check out NEXUSWAVE-STUDIO
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/NEXUSWAVE-STUDIO
+          ref: main
+          path: nexuswave-studio
+          persist-credentials: false
+
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
@@ -71,11 +87,19 @@ jobs:
           npm ci
           npm run build
 
+      - name: Build Studio
+        working-directory: nexuswave-studio
+        run: |
+          npm ci
+          npm run build
+
       - name: Run the station against it
         env:
           NEXUSWAVE_SERVER_DIR: ${{ github.workspace }}/nexuswave-server
           NEXUSWAVE_MONITORING_DIR: ${{ github.workspace }}/nexuswave-monitoring
           NEXUSWAVE_CORE_DIR: ${{ github.workspace }}/nexuswave-core
+          NEXUSWAVE_SDK_DIR: ${{ github.workspace }}/nexuswave-sdk
+          NEXUSWAVE_STUDIO_DIR: ${{ github.workspace }}/nexuswave-studio
           NEXUSWAVE_REQUIRE_E2E: "1"
         run: |
           python -m unittest discover -s tests -p "test_station*.py" -v
