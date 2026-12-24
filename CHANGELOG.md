@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- README (eight languages): the number of automated tests is up to date.
+- CI: GitHub Actions builds and tests only this repository, on pushes to `main` and on pull requests; the contract test against NEXUSWAVE-CORE and the run against the current NEXUSWAVE-SERVER are made on a development machine.
+
 ## [0.0.3] - Simulated station and end to end tests
 
 - CodeQL workflow: newer pinned version of the CodeQL action.
