@@ -24,6 +24,8 @@ Server, SDK, Studio, monitoring service and simulated nodes together. Everything
 | Update package | unsigned, altered or wrongly signed packages are never planned; a check installs nothing; apply and roll back in the simulator |
 | Studio | the built Studio is served by the HTTPS front, and the API and the event channel work through it |
 
+`tests/test_station_broker.py`: a mosquitto broker with accounts, the access list of the deployment guide of the server and TLS with a certificate made for the run. It checks that the right account and authority connect, that the others are refused and that a node cannot speak in the name of another. It needs `mosquitto_passwd` and `openssl`.
+
 ## Not covered
 
 - The screens of Studio in a browser.

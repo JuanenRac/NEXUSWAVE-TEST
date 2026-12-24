@@ -8,13 +8,14 @@ import contextlib
 import io
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from nexuswave_test import station as st
-from nexuswave_test.station_mqtt import StationLink, broker_address
+from nexuswave_test.station_mqtt import Account, account_from, broker_address, StationLink
 
 
 def command(name: str, request_id: str = "r1", expires_ms: int = 10_000, node: str = st.TRANSMITTER) -> str:
@@ -167,9 +168,32 @@ class LinkAndCommandLineTest(unittest.TestCase):
     def test_only_a_broker_of_this_computer_is_accepted(self) -> None:
         self.assertEqual(broker_address("mqtt://127.0.0.1:1999"), ("127.0.0.1", 1999))
         self.assertEqual(broker_address("mqtt://localhost"), ("localhost", 1883))
-        for url in ("mqtt://192.168.1.2", "mqtt://broker.example", "http://127.0.0.1", "mqtt://u:p@127.0.0.1", ""):
+        for url in ("mqtt://192.168.1.2", "mqtts://broker.example", "http://127.0.0.1", "mqtt://u:p@127.0.0.1", ""):
             self.assertRaises(ValueError, broker_address, url)
         self.assertRaises(ValueError, StationLink, st.Station(st.scenario("clean")), "mqtt://10.0.0.1")
+
+    def test_the_account_of_the_broker_comes_from_the_environment(self) -> None:
+        local = "mqtt://127.0.0.1"
+        self.assertEqual(account_from(local, {}), Account())
+        self.assertEqual(broker_address("mqtts://localhost"), ("localhost", 8883))
+        user = {"NEXUSWAVE_MQTT_USERNAME": "station"}
+        with tempfile.TemporaryDirectory() as folder:
+            kept = Path(folder) / "password"
+            kept.write_bytes(b"from a file\r\n")
+            read = account_from(local, {**user, "NEXUSWAVE_MQTT_PASSWORD_FILE": str(kept)})
+            self.assertEqual(read, Account("station", "from a file"))
+            self.assertNotIn("from a file", repr(read))
+            kept.write_bytes(b"hidden\nsecond\n")
+            for env in (
+                {"NEXUSWAVE_MQTT_PASSWORD": "hidden"},
+                {**user, "NEXUSWAVE_MQTT_PASSWORD": "hidden", "NEXUSWAVE_MQTT_PASSWORD_FILE": str(kept)},
+                {**user, "NEXUSWAVE_MQTT_PASSWORD_FILE": str(kept)},
+                {**user, "NEXUSWAVE_MQTT_PASSWORD_FILE": str(Path(folder) / "hidden")},
+                {**user, "NEXUSWAVE_MQTT_CA_FILE": str(kept)},
+            ):
+                with self.assertRaises(ValueError) as refusal:
+                    account_from(local, env)
+                self.assertNotIn("hidden", str(refusal.exception))
 
     def run_main(self, *args: str) -> tuple[int, str]:
         out = io.StringIO()
