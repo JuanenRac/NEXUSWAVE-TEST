@@ -52,7 +52,17 @@ jobs:
         if: ${{ hashFiles('gradlew') != '' }}
         run: chmod +x gradlew
 
+      - name: Check out NEXUSWAVE-CORE
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JuanenRac/NEXUSWAVE-CORE
+          ref: main
+          path: nexuswave-core
+          persist-credentials: false
+
       - name: Run this project's build and tests
+        env:
+          NEXUSWAVE_CORE_DIR: ${{ github.workspace }}/nexuswave-core
         run: python tools/nexuswave_project_tool.py build-test .
 
   server:
