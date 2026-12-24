@@ -17,6 +17,11 @@
 - Black-box acceptance of the roles, accounts, audit log and update switches of NEXUSWAVE-SERVER (`tests/test_server_acceptance.py`, `docs/ACCEPTANCE.md`), run in CI against the current `main` of the server.
 - Screenshots in the eight READMEs, taken from the running software (`docs/screenshots/`); the captions say where the data comes from. The `Screenshots` workflow of NEXUSWAVE-DOCS takes them again.
 
+### Changed
+
+- Project manifest: `evidence` is now `simulator`, from `tests/test_simulator.py` and `tests/test_chain.py` (the simulator and the simulated chain). The maturity does not change; nothing has run on hardware.
+- CI checks out the current main of NEXUSWAVE-CORE and names it in `NEXUSWAVE_CORE_DIR`, so the contract test of the simulator runs there instead of being skipped.
+
 ## [0.0.2] - First release
 
 - Manual build workflow (`.github/workflows/package-build.yml`): the Python wheel and nexuswave-test-<version>.tgz (vectors, LICENSE), with `SHA256SUMS`, a build manifest and a build-provenance attestation. It signs and publishes nothing.

@@ -5,6 +5,7 @@ Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-
 import io
 import json
 import math
+import os
 import re
 import sys
 import unittest
@@ -51,8 +52,11 @@ class HeartbeatContractTest(unittest.TestCase):
         self.assertEqual(json.loads(json.dumps(message)), message)
 
     def test_core_contract_accepts_it_when_available(self):
-        core = ROOT.parent / "NEXUSWAVE-CORE" / "src"
+        named = os.environ.get("NEXUSWAVE_CORE_DIR", "")
+        core = (Path(named) if named else ROOT.parent / "NEXUSWAVE-CORE") / "src"
         if not core.is_dir():
+            # CI names the checkout: there a missing one is a failure, not a skip.
+            self.assertFalse(named, f"NEXUSWAVE_CORE_DIR has no src folder: {named}")
             self.skipTest("NEXUSWAVE-CORE is not next to this repository")
         sys.path.insert(0, str(core))
         try:
