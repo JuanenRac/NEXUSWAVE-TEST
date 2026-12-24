@@ -24,6 +24,8 @@ The broker must be on the same computer as the station: a made-up station must n
 
 The transmitter node refuses `transmitter.start` (`remote_control_off`) unless the station is started with `--remote-control`, and the server refuses it without `"confirm": true`. No scenario sends an order.
 
+A broker that asks for an account, or encrypts, is told through the environment and never on the command line: `NEXUSWAVE_MQTT_USERNAME`, `NEXUSWAVE_MQTT_PASSWORD` or `NEXUSWAVE_MQTT_PASSWORD_FILE` and, with an `mqtts://` address, `NEXUSWAVE_MQTT_CA_FILE`. The five nodes share that account, so its access list has to let it use `nexuswave/#`. Without these variables the station connects as before.
+
 ## Scenarios
 
 The seed (`--seed`, 1 by default) fixes when the fault starts and how long it lasts, and every value. The same scenario and seed give the same station; message times are those of the run.

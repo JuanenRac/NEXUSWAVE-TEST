@@ -3,16 +3,23 @@
 Needs the `paho-mqtt` library (`pip install -e .[station]`). The broker has to be on this computer: the simulated nodes
 publish made-up readings and answer orders, which must not reach a broker that real equipment uses.
 
+A broker that asks for an account or encrypts is told through the environment, never through the command line:
+NEXUSWAVE_MQTT_USERNAME, NEXUSWAVE_MQTT_PASSWORD or NEXUSWAVE_MQTT_PASSWORD_FILE and, for mqtts://,
+NEXUSWAVE_MQTT_CA_FILE. Without them the station connects as before.
+
 Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 """
 
 from __future__ import annotations
 
 import ipaddress
+import os
 import queue
 import threading
 import time
-from typing import Any, Callable
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Mapping
 from urllib.parse import urlsplit
 
 from nexuswave_test.station import NODES, Message, Station
@@ -21,11 +28,11 @@ TIMEOUT_S = 10.0
 
 
 def broker_address(url: str) -> tuple[str, int]:
-    """(host, port) of an mqtt:// address of this computer; ValueError for any other."""
+    """(host, port) of an mqtt:// or mqtts:// address of this computer; ValueError for any other."""
     parts = urlsplit(url)
     host = parts.hostname
-    if parts.scheme != "mqtt" or not host or parts.username or parts.password:
-        raise ValueError("the broker address is mqtt://host:port, without credentials")
+    if parts.scheme not in ("mqtt", "mqtts") or not host or parts.username or parts.password:
+        raise ValueError("the broker address is mqtt://host:port or mqtts://host:port, without credentials")
     if host != "localhost":
         try:
             loopback = ipaddress.ip_address(host).is_loopback
@@ -33,21 +40,58 @@ def broker_address(url: str) -> tuple[str, int]:
             loopback = False
         if not loopback:
             raise ValueError("the simulated station only connects to a broker of this computer")
-    return host, parts.port or 1883
+    return host, parts.port or (8883 if parts.scheme == "mqtts" else 1883)
+
+
+@dataclass(frozen=True)
+class Account:
+    """How the station signs in to the broker and which authority it trusts."""
+
+    username: str = ""
+    password: str = field(default="", repr=False)
+    ca_file: str = ""
+
+
+def account_from(url: str, env: Mapping[str, str]) -> Account:
+    """The account of the environment for this address; ValueError, which never repeats a secret, when it is wrong."""
+    username = env.get("NEXUSWAVE_MQTT_USERNAME", "")
+    password = env.get("NEXUSWAVE_MQTT_PASSWORD", "")
+    password_file = env.get("NEXUSWAVE_MQTT_PASSWORD_FILE", "")
+    ca_file = env.get("NEXUSWAVE_MQTT_CA_FILE", "")
+    if password_file:
+        if password:
+            raise ValueError("set NEXUSWAVE_MQTT_PASSWORD or NEXUSWAVE_MQTT_PASSWORD_FILE, not both")
+        try:
+            text = Path(password_file).read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            raise ValueError("NEXUSWAVE_MQTT_PASSWORD_FILE cannot be read") from None
+        password = text.removesuffix("\n").removesuffix("\r")
+        if not password or "\n" in password or "\r" in password:
+            raise ValueError("NEXUSWAVE_MQTT_PASSWORD_FILE holds one line with the password")
+    if password and not username:
+        raise ValueError("the MQTT password needs NEXUSWAVE_MQTT_USERNAME")
+    if ca_file and urlsplit(url).scheme != "mqtts":
+        raise ValueError("NEXUSWAVE_MQTT_CA_FILE needs an mqtts:// address")
+    return Account(username, password, ca_file)
 
 
 class Client:
     """A connection with its subscriptions confirmed; what arrives waits in `inbox` as (topic, payload)."""
 
-    def __init__(self, url: str, subscriptions: tuple[str, ...] = ()) -> None:
+    def __init__(self, url: str, subscriptions: tuple[str, ...] = (), account: Account | None = None) -> None:
         import paho.mqtt.client as mqtt  # optional dependency
 
         host, port = broker_address(url)
+        if account is None:
+            account = account_from(url, os.environ)
         self.inbox: queue.Queue[tuple[str, bytes]] = queue.Queue()
         ready = threading.Event()
+        refused: list[str] = []
 
         def on_connect(client: Any, _data: Any, _flags: Any, code: Any, _properties: Any) -> None:
             if code != 0:
+                refused.append(str(code))
+                ready.set()
                 return
             if subscriptions:
                 client.subscribe([(filter_, 1) for filter_ in subscriptions])
@@ -55,6 +99,14 @@ class Client:
                 ready.set()
 
         self._client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
+        if account.username:
+            self._client.username_pw_set(account.username, account.password or None)
+        if urlsplit(url).scheme == "mqtts":
+            # The certificate and the name of the broker are always checked; a given authority is the only one trusted.
+            try:
+                self._client.tls_set(ca_certs=account.ca_file or None)
+            except (OSError, ValueError):
+                raise OSError("NEXUSWAVE_MQTT_CA_FILE cannot be used") from None
         self._client.on_connect = on_connect
         self._client.on_subscribe = lambda *_: ready.set()
         self._client.on_message = lambda _c, _d, message: self.inbox.put((message.topic, message.payload))
@@ -63,6 +115,9 @@ class Client:
         if not ready.wait(TIMEOUT_S):
             self.close()
             raise OSError("the broker did not answer")
+        if refused:
+            self.close()
+            raise OSError(f"the broker refused the connection: {refused[0]}")
 
     def publish(self, topic: str, payload: str, retain: bool = False) -> None:
         info = self._client.publish(topic, payload, qos=1, retain=retain)
