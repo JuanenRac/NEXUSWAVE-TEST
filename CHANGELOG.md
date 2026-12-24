@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.0.3] - Simulated station and end to end tests
+
 - CodeQL workflow: newer pinned version of the CodeQL action.
 - README (eight languages): the number of automated tests is the one the CI runs.
 - The simulated station can sign in to its broker and use TLS (`NEXUSWAVE_MQTT_USERNAME`, `NEXUSWAVE_MQTT_PASSWORD` or `NEXUSWAVE_MQTT_PASSWORD_FILE`, `NEXUSWAVE_MQTT_CA_FILE`); without them it connects as before. End-to-end tests of accounts, access list and TLS with a real broker and the current server.
