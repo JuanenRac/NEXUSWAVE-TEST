@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Shared project tool: `ctest` runs with `--no-tests=error`, so a test build that registers no test fails instead of passing.
+- The changelog is no longer merged with `merge=union`, which left entries repeated or in the wrong section.
 - README (eight languages): the number of automated tests is up to date.
 - CI: GitHub Actions builds and tests only this repository, on pushes to `main` and on pull requests; the contract test against NEXUSWAVE-CORE and the run against the current NEXUSWAVE-SERVER are made on a development machine.
 
